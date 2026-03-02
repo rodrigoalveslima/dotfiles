@@ -1,0 +1,23 @@
+# --- Font ---
+# Run 'ghostty +list-fonts' to see all options.
+font-family = JetBrainsMono NFM Regular
+font-size = 14
+font-feature = -calt
+
+# --- Theme ---
+# Run 'ghostty +list-themes' to see all options.
+theme = TokyoNight Night
+
+# --- Window & UI ---
+window-padding-x = 4
+window-padding-y = 4
+
+# --- Keybinds ---
+keybind = super+t=new_tab
+keybind = super+w=close_tab
+keybind = super+n=new_window
+keybind = super+shift+j=next_tab
+keybind = super+shift+k=previous_tab
+
+# --- Neovim Compatibility ---
+macos-option-as-alt = left
