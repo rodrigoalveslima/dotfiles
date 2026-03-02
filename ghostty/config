@@ -12,6 +12,7 @@ theme = TokyoNight Night
 window-padding-x = 4
 window-padding-y = 4
 mouse-hide-while-typing = true
+custom-shader = ~/.config/ghostty/shaders/cursor.glsl
 
 # --- Keybinds ---
 keybind = super+t=new_tab
