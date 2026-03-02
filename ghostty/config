@@ -11,6 +11,7 @@ theme = TokyoNight Night
 # --- Window & UI ---
 window-padding-x = 4
 window-padding-y = 4
+mouse-hide-while-typing = true
 
 # --- Keybinds ---
 keybind = super+t=new_tab
