@@ -58,12 +58,21 @@ require("lazy").setup({
     config = function()
       local resession = require('resession')
       resession.setup()
-      -- Restore directory-scoped session on empty startup
+      -- Restore session on bare startup, lint restored buffers, then open file tree
       vim.api.nvim_create_autocmd("VimEnter", {
         callback = function()
           if vim.fn.argc() == 0 then
             resession.load(vim.fn.getcwd(), { dir = "dirsession", silence_errors = true })
+            -- Lint restored buffers: session restore skips BufReadPost so linters never run
+            vim.schedule(function()
+              for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted then
+                  vim.api.nvim_buf_call(buf, function() require('lint').try_lint() end)
+                end
+              end
+            end)
           end
+          require('nvim-tree.api').tree.open({ find_file = true })
         end,
       })
       -- Persist directory-scoped session before exit
@@ -142,7 +151,22 @@ require("lazy").setup({
   {
     "folke/trouble.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = {},
+    config = function()
+      require('trouble').setup({
+        auto_close = true,  -- Close panel when all diagnostics are resolved
+      })
+      -- Auto-open diagnostics panel whenever diagnostics appear
+      vim.api.nvim_create_autocmd("DiagnosticChanged", {
+        callback = function()
+          if #vim.diagnostic.get() == 0 then return end
+          if not require('trouble').is_open() then
+            vim.schedule(function()
+              require('trouble').open({ mode = 'diagnostics', focus = false })
+            end)
+          end
+        end,
+      })
+    end,
   },
 
   -- nvim-lint: Asynchronous linter engine
@@ -197,12 +221,6 @@ require("lazy").setup({
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       require('nvim-tree').setup()
-      -- Auto-open file tree on startup; focuses the file's directory when a file is given
-      vim.api.nvim_create_autocmd("VimEnter", {
-        callback = function()
-          require('nvim-tree.api').tree.open({ find_file = true })
-        end,
-      })
     end,
   },
 
