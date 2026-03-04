@@ -195,7 +195,15 @@ require("lazy").setup({
   {
     "nvim-tree/nvim-tree.lua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    config = true,
+    config = function()
+      require('nvim-tree').setup()
+      -- Auto-open file tree on startup; focuses the file's directory when a file is given
+      vim.api.nvim_create_autocmd("VimEnter", {
+        callback = function()
+          require('nvim-tree.api').tree.open({ find_file = true })
+        end,
+      })
+    end,
   },
 
   -- nvim-treesitter: Incremental syntax parser and highlighter
