@@ -298,6 +298,18 @@ require("lazy").setup({
           { name = 'path' },
         },
       })
+      -- Toggle auto-completion globally
+      vim.keymap.set('n', '<leader>tc', function()
+        if vim.g.cmp_enabled == false then
+          vim.g.cmp_enabled = true
+          require('cmp').setup({ enabled = true })
+          vim.notify('Completion enabled')
+        else
+          vim.g.cmp_enabled = false
+          require('cmp').setup({ enabled = false })
+          vim.notify('Completion disabled')
+        end
+      end, { desc = 'Toggle completion (global)' })
     end,
   },
 
@@ -414,6 +426,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 --   <CR>               i    Confirm selected item
 --   <Tab>              i/s  Next item / expand or advance snippet
 --   <S-Tab>            i/s  Previous item / retreat in snippet
+--   <leader>tc         n    Toggle completion on/off (global)
 --
 -- [ SESSION — Resession ]
 --   <leader>qs         n    Save current session
