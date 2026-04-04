@@ -174,6 +174,13 @@ require("lazy").setup({
     "mfussenegger/nvim-lint",
     config = function()
       local lint = require('lint')
+      -- Tell pylint to recognize packages installed in .env venv
+      local pylint = require('lint').linters.pylint
+      local venv_site = vim.fn.glob(vim.fn.getcwd() .. '/.env/lib/python*/site-packages')
+      if venv_site ~= '' then
+        table.insert(pylint.args, '--init-hook')
+        table.insert(pylint.args, 'import sys; sys.path.insert(0, "' .. venv_site .. '"); sys.path.insert(0, "' .. vim.fn.getcwd() .. '")')
+      end
       -- Filetype to linter mapping
       -- cppcheck is not in the mason registry; install via: brew install cppcheck
       lint.linters_by_ft = {
