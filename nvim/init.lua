@@ -155,17 +155,6 @@ require("lazy").setup({
       require('trouble').setup({
         auto_close = true,  -- Close panel when all diagnostics are resolved
       })
-      -- Auto-open diagnostics panel whenever diagnostics appear
-      vim.api.nvim_create_autocmd("DiagnosticChanged", {
-        callback = function()
-          if #vim.diagnostic.get() == 0 then return end
-          if not require('trouble').is_open() then
-            vim.schedule(function()
-              require('trouble').open({ mode = 'diagnostics', focus = false })
-            end)
-          end
-        end,
-      })
     end,
   },
 
